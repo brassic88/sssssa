@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Мессенджер</title>
+    <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+    <div id="app">
+        <!-- Экран авторизации -->
+        <div id="auth" class="auth-container">
+            <h2>Вход в Мессенджер</h2>
+            <form id="login-form">
+                <input type="text" id="login-username" placeholder="Имя пользователя" required />
+                <input type="password" id="login-password" placeholder="Пароль" required />
+                <button type="submit">Войти</button>
+            </form>
+            <p>или <button id="show-register">Зарегистрироваться</button></p>
+        </div>
+
+        <!-- Экран регистрации -->
+        <div id="register" class="auth-container hidden">
+            <h2>Регистрация</h2>
+            <form id="register-form">
+                <input type="text" id="register-username" placeholder="Имя пользователя" required />
+                <input type="password" id="register-password" placeholder="Пароль" required />
+                <input type="password" id="register-password-confirm" placeholder="Подтвердите пароль" required />
+                <button type="submit">Зарегистрироваться</button>
+            </form>
+            <p>или <button id="show-login">Войти</button></p>
+        </div>
+
+        <!-- Основной экран чата -->
+        <div id="chat" class="hidden">
+            <header>
+                <h2>Добро пожаловать, <span id="user-name"></span>!</h2>
+                <button id="logout-btn">Выйти</button>
+            </header>
+            <div class="chat-container">
+                <aside class="users-list">
+                    <h3>Пользователи</h3>
+                    <ul id="users"></ul>
+                </aside>
+                <main class="chat-area">
+                    <div id="messages"></div>
+                    <form id="message-form">
+                        <input type="text" id="message-input" placeholder="Введите сообщение..." autocomplete="off" required />
+                        <button type="submit">Отправить</button>
+                    </form>
+                </main>
+            </div>
+            <div id="call-section" class="hidden">
+                <h3>Звонок с <span id="call-user"></span></h3>
+                <video id="local-video" autoplay muted></video>
+                <video id="remote-video" autoplay></video>
+                <button id="end-call">Завершить звонок</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="/socket.io/socket.io.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>
